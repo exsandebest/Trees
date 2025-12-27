@@ -4,21 +4,20 @@
 #include <tree.h>
 
 class RBNode : public Node {
-public:
+   public:
     int key = 0;
     int h = 0;
     bool b = true;
-    RBNode *l = nullptr;
-    RBNode *r = nullptr;
-    RBNode *p = nullptr;
+    RBNode* l = nullptr;
+    RBNode* r = nullptr;
+    RBNode* p = nullptr;
 
-    RBNode(){};
-    RBNode(int key, int h, bool b, RBNode *l, RBNode *r, RBNode *p)
-            : key(key), h(h), b(b), l(l), r(r), p(p) {}
-    ~RBNode(){};
+    RBNode() {};
+    RBNode(int key, int h, bool b, RBNode* l, RBNode* r, RBNode* p) : key(key), h(h), b(b), l(l), r(r), p(p) {}
+    ~RBNode() {};
 
-    RBNode *getL() override { return this->l; }
-    RBNode *getR() override { return this->r; }
+    RBNode* getL() override { return this->l; }
+    RBNode* getR() override { return this->r; }
     int getKey() override { return this->key; }
     int getType() override { return TTRB; }
 };
@@ -26,13 +25,14 @@ public:
 class RedBlackTree : public Tree {
 #define NIL &sentinel
 
-public:
+   public:
     void add(int data) override {
         RBNode *current, *parent, *x;
         current = root;
         parent = nullptr;
         while (current != NIL) {
-            if (data == current->key) return;
+            if (data == current->key)
+                return;
             parent = current;
             current = data < current->key ? current->l : current->r;
         }
@@ -55,7 +55,7 @@ public:
     }
 
     void drop(int k) override {
-        RBNode *tmp = findNode(k);
+        RBNode* tmp = findNode(k);
         if (tmp != nullptr) {
             dropNode(tmp);
         }
@@ -66,16 +66,16 @@ public:
         root = NIL;
     }
 
-    RBNode *getRoot() override { return root; }
+    RBNode* getRoot() override { return root; }
 
-private:
+   private:
     RBNode sentinel = {0, 0, true, NIL, NIL, NIL};
-    RBNode *root = NIL;
+    RBNode* root = NIL;
 
-    void afterAdd(RBNode *x) {
+    void afterAdd(RBNode* x) {
         while (x != root && x->p->b == 0) {
             if (x->p == x->p->p->l) {
-                RBNode *y = x->p->p->r;
+                RBNode* y = x->p->p->r;
                 if (y->b == 0) {
                     x->p->b = 1;
                     y->b = 1;
@@ -91,7 +91,7 @@ private:
                     rightTurn(x->p->p);
                 }
             } else {
-                RBNode *y = x->p->p->l;
+                RBNode* y = x->p->p->l;
                 if (y->b == 0) {
                     x->p->b = 1;
                     y->b = 1;
@@ -111,16 +111,18 @@ private:
         root->b = 1;
     }
 
-    void clear(RBNode *p) {
-        if (p == nullptr) return;
-        if (p == p->l && p == p->r) return;
+    void clear(RBNode* p) {
+        if (p == nullptr)
+            return;
+        if (p == p->l && p == p->r)
+            return;
         clear(p->r);
         clear(p->l);
         delete p;
     }
 
-    RBNode *findNode(int data) {
-        RBNode *current = root;
+    RBNode* findNode(int data) {
+        RBNode* current = root;
         while (current != NIL) {
             if (data == current->key) {
                 return current;
@@ -131,14 +133,16 @@ private:
         return nullptr;
     }
 
-    void dropNode(RBNode *z) {
+    void dropNode(RBNode* z) {
         RBNode *x, *y;
-        if (!z || z == NIL) return;
+        if (!z || z == NIL)
+            return;
         if (z->l == NIL || z->r == NIL) {
             y = z;
         } else {
             y = z->r;
-            while (y->l != NIL) y = y->l;
+            while (y->l != NIL)
+                y = y->l;
         }
         if (y->l != NIL) {
             x = y->l;
@@ -155,15 +159,17 @@ private:
         } else {
             root = x;
         }
-        if (y != z) z->key = y->key;
-        if (y->b == 1) afterDrop(x);
+        if (y != z)
+            z->key = y->key;
+        if (y->b == 1)
+            afterDrop(x);
         delete y;
     }
 
-    void afterDrop(RBNode *x) {
+    void afterDrop(RBNode* x) {
         while (x != root && x->b == 1) {
             if (x == x->p->l) {
-                RBNode *w = x->p->r;
+                RBNode* w = x->p->r;
                 if (w->b == 0) {
                     w->b = 1;
                     x->p->b = 0;
@@ -187,7 +193,7 @@ private:
                     x = root;
                 }
             } else {
-                RBNode *w = x->p->l;
+                RBNode* w = x->p->l;
                 if (w->b == 0) {
                     w->b = 1;
                     x->p->b = 0;
@@ -215,11 +221,13 @@ private:
         x->b = 1;
     }
 
-    void leftTurn(RBNode *x) {
-        RBNode *y = x->r;
+    void leftTurn(RBNode* x) {
+        RBNode* y = x->r;
         x->r = y->l;
-        if (y->l != NIL) y->l->p = x;
-        if (y != NIL) y->p = x->p;
+        if (y->l != NIL)
+            y->l->p = x;
+        if (y != NIL)
+            y->p = x->p;
         if (x->p) {
             if (x == x->p->l) {
                 x->p->l = y;
@@ -230,14 +238,17 @@ private:
             root = y;
         }
         y->l = x;
-        if (x != NIL) x->p = y;
+        if (x != NIL)
+            x->p = y;
     }
 
-    void rightTurn(RBNode *x) {
-        RBNode *y = x->l;
+    void rightTurn(RBNode* x) {
+        RBNode* y = x->l;
         x->l = y->r;
-        if (y->r != NIL) y->r->p = x;
-        if (y != NIL) y->p = x->p;
+        if (y->r != NIL)
+            y->r->p = x;
+        if (y != NIL)
+            y->p = x->p;
         if (x->p) {
             if (x == x->p->r) {
                 x->p->r = y;
@@ -248,8 +259,9 @@ private:
             root = y;
         }
         y->r = x;
-        if (x != NIL) x->p = y;
+        if (x != NIL)
+            x->p = y;
     }
 };
 
-#endif // REDBLACKTREE_H
+#endif  // REDBLACKTREE_H
