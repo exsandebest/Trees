@@ -2,15 +2,16 @@
 #define AVLTREE_H
 
 #include <tree.h>
+
 #include <algorithm>
 #include <stack>
 
 class AVLNode : public Node {
-public:
+   public:
     int key;
     int h;
-    AVLNode *l;
-    AVLNode *r;
+    AVLNode* l;
+    AVLNode* r;
 
     AVLNode() {
         key = 0;
@@ -20,17 +21,17 @@ public:
     }
     ~AVLNode() {}
 
-    AVLNode *getL() override { return this->l; }
-    AVLNode *getR() override { return this->r; }
+    AVLNode* getL() override { return this->l; }
+    AVLNode* getR() override { return this->r; }
     int getKey() override { return this->key; }
     int getType() override { return TTAVL; }
 };
 
 class AVLTree : public Tree {
-public:
+   public:
     AVLTree() { root = nullptr; }
     ~AVLTree() {}
-    AVLNode *getRoot() override { return root; }
+    AVLNode* getRoot() override { return root; }
     void add(int key) override { add(key, this->root); }
     void drop(int key) override { drop(key, this->root); }
     void clear() override {
@@ -38,10 +39,10 @@ public:
         root = nullptr;
     }
 
-private:
-    AVLNode *root;
+   private:
+    AVLNode* root;
 
-    void add(int key, AVLNode *&p) {
+    void add(int key, AVLNode*& p) {
         if (p == nullptr) {
             p = new AVLNode();
             p->key = key;
@@ -61,7 +62,7 @@ private:
         updateHeight(p);
     }
 
-    void drop(int key, AVLNode *&p) {
+    void drop(int key, AVLNode*& p) {
         if (p == nullptr) return;
         if (p->key == key) {
             if (p->l == nullptr && p->r == nullptr) {
@@ -77,7 +78,7 @@ private:
                 p->r = nullptr;
             } else {
                 if (p->r->l == nullptr) {
-                    AVLNode **q = &p->r;
+                    AVLNode** q = &p->r;
                     std::swap((*q)->key, p->key);
                     if ((*q)->r != nullptr) {
                         (*q)->key = (*q)->r->key;
@@ -90,9 +91,9 @@ private:
                     int nb = needBalance(p);
                     if (nb) balance(p, nb);
                 } else {
-                    std::stack<AVLNode *> s;
-                    AVLNode *q = p->r;
-                    AVLNode **z = nullptr;
+                    std::stack<AVLNode*> s;
+                    AVLNode* q = p->r;
+                    AVLNode** z = nullptr;
                     while (q->l != nullptr) {
                         if (q->l->l == nullptr) {
                             z = &q->l;
@@ -111,7 +112,7 @@ private:
                     }
                     int nb;
                     while (!s.empty()) {
-                        AVLNode *u = s.top();
+                        AVLNode* u = s.top();
                         s.pop();
                         nb = needBalance(u);
                         if (nb) balance(u, nb);
@@ -130,14 +131,14 @@ private:
         if (nb) balance(p, nb);
     }
 
-    void clear(AVLNode *p) {
+    void clear(AVLNode* p) {
         if (p == nullptr) return;
         clear(p->l);
         clear(p->r);
         delete p;
     }
 
-    int needBalance(AVLNode *elem) {
+    int needBalance(AVLNode* elem) {
         if (elem == nullptr) throw -1;
         if (elem->l == nullptr && elem->r == nullptr) {
             return 0;
@@ -165,7 +166,7 @@ private:
         }
     }
 
-    void balance(AVLNode *&p, int troubleSide) {
+    void balance(AVLNode*& p, int troubleSide) {
         if (troubleSide == -1) {
             int k = compareHeigth(p->l);
             if (k == -1) {
@@ -183,17 +184,16 @@ private:
         }
     }
 
-    void updateHeight(AVLNode *&p) {
+    void updateHeight(AVLNode*& p) {
         if (p == nullptr) throw -1;
         if (p->l == nullptr && p->r == nullptr) {
             p->h = 1;
             return;
         }
-        p->h = std::max(p->l == nullptr ? 0 : p->l->h,
-                        p->r == nullptr ? 0 : p->r->h) + 1;
+        p->h = std::max(p->l == nullptr ? 0 : p->l->h, p->r == nullptr ? 0 : p->r->h) + 1;
     }
 
-    int compareHeigth(AVLNode *&p) {
+    int compareHeigth(AVLNode*& p) {
         if (p == nullptr) throw -1;
         if (p->l == nullptr && p->r == nullptr) {
             return -1;
@@ -207,8 +207,8 @@ private:
         return ((p->l->h) >= (p->r->h) ? -1 : 1);
     }
 
-    void smallRightTurn(AVLNode *&p) {
-        AVLNode *q = p->l;
+    void smallRightTurn(AVLNode*& p) {
+        AVLNode* q = p->l;
         p->l = q->r;
         q->r = p;
         updateHeight(p);
@@ -216,9 +216,9 @@ private:
         p = q;
     }
 
-    void bigRightTurn(AVLNode *&p) {
-        AVLNode *q = p->l;
-        AVLNode *r = q->r;
+    void bigRightTurn(AVLNode*& p) {
+        AVLNode* q = p->l;
+        AVLNode* r = q->r;
         p->l = r->r;
         q->r = r->l;
         updateHeight(p);
@@ -229,8 +229,8 @@ private:
         p = r;
     }
 
-    void smallLeftTurn(AVLNode *&p) {
-        AVLNode *q = p->r;
+    void smallLeftTurn(AVLNode*& p) {
+        AVLNode* q = p->r;
         p->r = q->l;
         q->l = p;
         updateHeight(p);
@@ -238,9 +238,9 @@ private:
         p = q;
     }
 
-    void bigLeftTurn(AVLNode *&p) {
-        AVLNode *q = p->r;
-        AVLNode *r = q->l;
+    void bigLeftTurn(AVLNode*& p) {
+        AVLNode* q = p->r;
+        AVLNode* r = q->l;
         p->r = r->l;
         q->l = r->r;
         updateHeight(p);
@@ -252,4 +252,4 @@ private:
     }
 };
 
-#endif // AVLTREE_H
+#endif  // AVLTREE_H

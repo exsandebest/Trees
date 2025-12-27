@@ -4,23 +4,23 @@
 #include "node.h"
 
 enum {
-    //TT - Tree Type
+    // TT - Tree Type
     TTAVL = 1,
     TTRB = 2,
     TTSPLAY = 3
 };
 
 class Tree {
-public:
+   public:
     Tree();
     virtual ~Tree();
-    virtual Node *getRoot();
+    virtual Node* getRoot();
     virtual void add(int);
     virtual void drop(int);
     virtual void clear();
 
-private:
-    Node *root;
+   private:
+    Node* root;
 };
 
-#endif // TREE_H
+#endif  // TREE_H

@@ -4,53 +4,53 @@
 #include <tree.h>
 
 class SNode : public Node {
- public:
+   public:
     int key;
-    SNode *l;
-    SNode *r;
+    SNode* l;
+    SNode* r;
 
-    SNode(){};
-    ~SNode(){};
+    SNode() {};
+    ~SNode() {};
 
-    SNode *getL() override { return this->l; }
-    SNode *getR() override { return this->r; }
+    SNode* getL() override { return this->l; }
+    SNode* getR() override { return this->r; }
     int getKey() override { return this->key; }
     int getType() override { return TTSPLAY; }
 };
 
 class SplayTree : public Tree {
-public:
-   SNode *getRoot() override { return root; }
-   void add(int k) override { root = add(k, root); }
-   void drop(int k) override { root = drop(k, root); }
-   void clear() override {
-       clear(root);
-       root = nullptr;
-   }
+   public:
+    SNode* getRoot() override { return root; }
+    void add(int k) override { root = add(k, root); }
+    void drop(int k) override { root = drop(k, root); }
+    void clear() override {
+        clear(root);
+        root = nullptr;
+    }
 
-private:
-    SNode *root = nullptr;
+   private:
+    SNode* root = nullptr;
 
-    SNode *RRTurn(SNode *q) {
-        SNode *p = q->l;
+    SNode* RRTurn(SNode* q) {
+        SNode* p = q->l;
         q->l = p->r;
         p->r = q;
         return p;
     }
 
-    SNode *LLTurn(SNode *q) {
-        SNode *p = q->r;
+    SNode* LLTurn(SNode* q) {
+        SNode* p = q->r;
         q->r = p->l;
         p->l = q;
         return p;
     }
 
-    SNode *Splay(int k, SNode *p) {
+    SNode* Splay(int k, SNode* p) {
         if (!p) return nullptr;
         SNode q;
         q.l = q.r = nullptr;
-        SNode *LTMax = &q;
-        SNode *RTMin = &q;
+        SNode* LTMax = &q;
+        SNode* RTMin = &q;
         while (true) {
             if (k < p->key) {
                 if (!p->l) break;
@@ -83,15 +83,15 @@ private:
         return p;
     }
 
-    SNode *NN(int k) {
-        SNode *p = new SNode();
+    SNode* NN(int k) {
+        SNode* p = new SNode();
         p->key = k;
         p->l = p->r = nullptr;
         return p;
     }
 
-    SNode *add(int k, SNode *p) {
-        static SNode *q = nullptr;
+    SNode* add(int k, SNode* p) {
+        static SNode* q = nullptr;
         if (!q) {
             q = NN(k);
         } else {
@@ -120,9 +120,9 @@ private:
         return p;
     }
 
-    SNode *drop(int k, SNode *p) {
+    SNode* drop(int k, SNode* p) {
         if (!p) return nullptr;
-        SNode *q;
+        SNode* q;
         p = Splay(k, p);
         if (k != p->key) {
             return p;
@@ -140,11 +140,11 @@ private:
         }
     }
 
-    void clear(SNode *p) {
+    void clear(SNode* p) {
         if (p == nullptr) return;
         clear(p->l);
         clear(p->r);
         delete p;
     }
 };
-#endif // SPLAYTREE_H
+#endif  // SPLAYTREE_H

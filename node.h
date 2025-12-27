@@ -2,19 +2,19 @@
 #define NODE_H
 
 class Node {
-public:
+   public:
     Node();
     virtual ~Node();
 
     virtual int getType();
-    virtual Node *getL();
-    virtual Node *getR();
+    virtual Node* getL();
+    virtual Node* getR();
     virtual int getKey();
 
-private:
-    Node *l;
-    Node *r;
+   private:
+    Node* l;
+    Node* r;
     int key;
 };
 
-#endif // NODE_H
+#endif  // NODE_H
